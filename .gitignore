@@ -1,0 +1,28 @@
+# Node modules
+**/node_modules/
+
+# Environment files
+**/.env
+**/.env.*
+
+# Hardhat artifacts and cache
+defilords-blockchain/artifacts/
+defilords-blockchain/cache/
+defilords-blockchain/typechain/
+
+# Coverage reports
+**/coverage/
+
+# OS files
+.DS_Store
+
+# Logs
+*.log
+
+# Vercel/Netlify build outputs (if used)
+.vercel/
+.netlify/
+
+# Local build artifacts (optional)
+**/dist/
+**/build/

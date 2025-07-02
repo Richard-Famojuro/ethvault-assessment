@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  --font-inter: 'Inter', sans-serif;
+
+  --background: #060818;  
+  --foreground: #ffffff;
+  --primary: #4318D1;  
+  --greens: #22C55E;
+  --grey: #9aa2b1;
+  --magenta: #ff4dfe;
+  --solar: #ffb547;
+  
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --font-inter: var(--font-inter)
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);  
+  font-family: var(--font-inter);
+
+}
+
+
+
+@keyframes disco {
+  0% {
+    transform: translateY(-50%) rotate(0deg);
+  }
+  100% {
+    transform: translateY(-50%) rotate(360deg);
+  }
+}
+
+.button-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  top: 50%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(#4318D1, #ff4dfe, #ffb547);
+  animation: disco 5s linear infinite;
+  z-index: -1;
+  border-radius: inherit;
+  -webkit-animation: disco 5s linear infinite;
+}
+
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* For IE, Edge and Firefox */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
