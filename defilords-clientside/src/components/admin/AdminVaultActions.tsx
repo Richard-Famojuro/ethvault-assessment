@@ -4,11 +4,10 @@ import { useEffect, useState } from 'react';
 import { ethers } from 'ethers';
 import VaultABI from '@/abi/SimpleUSDTVault.json';
 import MockUSDTABI from '@/abi/MockUSDT.json';
-import { useMetaMask } from '@/hooks/useMetaMask';
+import { useMetaMask } from '@/hooks/useMetamask';
 
-const VAULT_ADDRESS = '0xB5e5cd413B6bDBD045E17FF73F0548cafe266EAA';
-const STRATEGY_VAULT_ADDRESS = '0x27fe20D0C51d69F801f44247aE9d2d981323aDf3';
-const USDT_ADDRESS = '0x5B0154B16f5A220214234efc65DF819eEDef34f9';
+
+
 
 export default function AdminVaultActions() {
   const { account, provider, connectWallet } = useMetaMask();
@@ -21,11 +20,11 @@ export default function AdminVaultActions() {
     try {
       if (!provider) return;
       const signer = await provider.getSigner();
-      const usdt = new ethers.Contract(USDT_ADDRESS, MockUSDTABI, signer);
+      const usdt = new ethers.Contract(process.env.NEXT_PUBLIC_USDT_ADDRESS!, MockUSDTABI, signer);
 
       const [vaultBal, strategyBal] = await Promise.all([
-        usdt.balanceOf(VAULT_ADDRESS),
-        usdt.balanceOf(STRATEGY_VAULT_ADDRESS),
+        usdt.balanceOf(process.env.NEXT_PUBLIC_VAULT_ADDRESS!),
+        usdt.balanceOf(process.env.NEXT_PUBLIC_STRATEGY_VAULT_ADDRESS),
       ]);
 
       setSimpleVaultBalance(ethers.formatUnits(vaultBal, 6));
@@ -50,7 +49,7 @@ export default function AdminVaultActions() {
     try {
       setStatus('⏳ Initiating transfer...');
       const signer = await provider.getSigner();
-      const vault = new ethers.Contract(VAULT_ADDRESS, VaultABI, signer);
+      const vault = new ethers.Contract(process.env.NEXT_PUBLIC_VAULT_ADDRESS!, VaultABI, signer);
       const parsedAmount = ethers.parseUnits(amount, 6);
 
       const tx = await vault.transferToStrategyVault(parsedAmount);
@@ -89,7 +88,7 @@ export default function AdminVaultActions() {
             {simpleVaultBalance !== null ? `${simpleVaultBalance} USDT` : 'Loading...'}
           </span>
           <br />
-          <span className="text-xs text-gray-400">Address: {VAULT_ADDRESS}</span>
+          <span className="text-xs text-gray-400">Address: {process.env.NEXT_PUBLIC_VAULT_ADDRESS!}</span>
         </p>
         <p className="mt-2">
           <strong>MockStrategyVault:</strong>{' '}
@@ -97,7 +96,7 @@ export default function AdminVaultActions() {
             {strategyVaultBalance !== null ? `${strategyVaultBalance} USDT` : 'Loading...'}
           </span>
           <br />
-          <span className="text-xs text-gray-400">Address: {STRATEGY_VAULT_ADDRESS}</span>
+          <span className="text-xs text-gray-400">Address: {process.env.NEXT_PUBLIC_STRATEGY_VAULT_ADDRESS}</span>
         </p>
       </div>
 
