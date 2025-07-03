@@ -1,18 +1,17 @@
 'use client';
 
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import { lendData } from '@/data/dashboard/lend';
-import { useRouter } from 'next/navigation';
 import { BiArrowBack } from 'react-icons/bi';
 import Image from 'next/image';
 import Button from '@/components/Button';
-import { useEffect, useState } from 'react';
 import { ethers } from 'ethers';
 import VaultABI from '@/abi/SimpleUSDTVault.json';
 import MockUSDTABI from '@/abi/MockUSDT.json';
 import { useMetaMask } from '@/hooks/useMetamask';
 
-const LendTokenPage = () => {
+const Page = () => {
   const { token } = useParams() as { token: string };
   const router = useRouter();
 
@@ -206,4 +205,4 @@ const LendTokenPage = () => {
   );
 }; 
 
-export default LendTokenPage;
+export default Page;
