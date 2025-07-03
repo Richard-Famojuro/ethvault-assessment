@@ -3,9 +3,9 @@
 import { useRouter } from 'next/navigation';
 
 
-const BorrowTokenPage = ({params }: { params: { token: string } }) => {
+const BorrowTokenPage = async (props: { params: Promise<{ token: string }> }) => {
   const router = useRouter();
-  const {token} = params
+   const { token } = await props.params;
 
   return (
     <div>
@@ -25,3 +25,5 @@ const BorrowTokenPage = ({params }: { params: { token: string } }) => {
 };
 
 export default BorrowTokenPage;
+
+

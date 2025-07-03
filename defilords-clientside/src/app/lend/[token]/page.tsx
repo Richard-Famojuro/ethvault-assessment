@@ -1,9 +1,7 @@
-'use client'
+import LendClient from './LendClient';
 
-import dynamic from 'next/dynamic';
+export default async function Page(props: { params: Promise<{ token: string }> }) {
+  const { token } = await props.params;
 
-const ClientPage = dynamic(() => import('@/components/dashboard/lending/LendTokenPage'), { ssr: false });
-
-export default function Page() {
-  return <ClientPage />;
+  return <LendClient token={token} />;
 }

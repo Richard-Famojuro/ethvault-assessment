@@ -1,6 +1,6 @@
 'use client';
 
-import { useParams, useRouter } from 'next/navigation';
+import { useRouter, useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { lendData } from '@/data/dashboard/lend';
 import { BiArrowBack } from 'react-icons/bi';
@@ -11,8 +11,16 @@ import VaultABI from '@/abi/SimpleUSDTVault.json';
 import MockUSDTABI from '@/abi/MockUSDT.json';
 import { useMetaMask } from '@/hooks/useMetamask';
 
-const LendTokenPage = () => {
-  const { token } = useParams<{ token: string }>();
+
+
+interface LendClientProps {
+  token: string;
+}
+
+
+
+const LendClient = ({ token }: LendClientProps) => {
+
   const router = useRouter();
 
   const tokenData = lendData.find(
@@ -86,7 +94,7 @@ const LendTokenPage = () => {
     <div className="w-full flex flex-col lg:gap-6 gap-4">
       <div className="w-full flex items-center lg:gap-10 md-gap-8 gap-5">
         <BiArrowBack
-          onClick={() => router.back()}
+          onClick={() => router.push(`/lend`)}
           className="size-5 text-sm hover:text-[var(--primary)] cursor-pointer"
         />
         <div className="flex items-center lg:gap-3 gap-2">
@@ -95,7 +103,7 @@ const LendTokenPage = () => {
             alt="Token Icon"
             width={48}
             height={48}
-            className="object-contain shrink-0 self-start lg:w-14 lg:h-14 w-9 h-9 aspect-square"
+            className="rounded-full"
           />
          <div>
                     <p className="lg:text-base text-sm text-[var(--grey)]">{tokenData?.collateralAsset.name}</p>
@@ -205,4 +213,4 @@ const LendTokenPage = () => {
   );
 }; 
 
-export default LendTokenPage;
+export default LendClient;        
