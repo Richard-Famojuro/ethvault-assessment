@@ -3,9 +3,9 @@
 import { useEffect, useState } from 'react';
 import { ethers } from 'ethers';
 import VaultABI from '@/abi/SimpleUSDTVault.json';
-import { useMetaMask } from '@/hooks/useMetaMask';
+import { useMetaMask } from '@/hooks/useMetamask';
 
-const VAULT_ADDRESS = '0xB5e5cd413B6bDBD045E17FF73F0548cafe266EAA';
+
 
 export default function AdminUserDeposits() {
   const { account, provider, connectWallet } = useMetaMask();
@@ -28,7 +28,7 @@ export default function AdminUserDeposits() {
     try {
       setStatus('⏳ Fetching deposits...');
       const signer = await provider.getSigner();
-      const vault = new ethers.Contract(VAULT_ADDRESS, VaultABI, signer);
+      const vault = new ethers.Contract(process.env.NEXT_PUBLIC_VAULT_ADDRESS!, VaultABI, signer);
       const data = await vault.getUserDeposits(userAddress);
       setDeposits(data);
       setStatus(`✅ Loaded ${data.length} deposit(s).`);

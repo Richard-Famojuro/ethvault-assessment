@@ -1,10 +1,10 @@
 'use client';
 
 import { ReactNode, useEffect, useState } from 'react';
-import { useMetaMask } from '@/hooks/useMetaMask';
+import { useMetaMask } from '@/hooks/useMetamask';
 import { useRouter } from 'next/navigation';
 
-const ADMIN_ADDRESS = '0xC86Dbf1B07A6dc5A4D4834166229A4bD73c6eb9B';
+
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   const { account, connectWallet } = useMetaMask();
@@ -14,7 +14,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!account) {
       connectWallet();
-    } else if (account.toLowerCase() !== ADMIN_ADDRESS.toLowerCase()) {
+    } else if (account.toLowerCase() !== process.env.NEXT_PUBLIC_ADMIN_ADDRESS!.toLowerCase()) {
       alert('🚫 Access denied: Admins only');
       router.push('/');
     } else {
