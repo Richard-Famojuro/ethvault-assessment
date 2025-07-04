@@ -5,6 +5,7 @@ import { ethers } from 'ethers';
 import VaultABI from '@/abi/SimpleUSDTVault.json';
 import MockUSDTABI from '@/abi/MockUSDT.json';
 import { useMetaMask } from '@/hooks/useMetamask';
+import Button from '../Button';
 
 
 
@@ -64,58 +65,46 @@ export default function AdminVaultActions() {
   };
 
   return (
-    <div className="p-6 bg-zinc-900 text-white rounded-lg shadow max-w-lg mx-auto">
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-bold">Admin Vault Controls</h2>
-        {!account ? (
-          <button
-            onClick={connectWallet}
-            className="bg-green-600 px-3 py-2 rounded hover:bg-green-700"
-          >
-            Connect Wallet
-          </button>
-        ) : (
-          <span className="text-sm text-gray-300">
-            {account.slice(0, 6)}...{account.slice(-4)}
-          </span>
-        )}
-      </div>
+   <section className="w-full flex flex-col lg:gap-6 md:gap-5 gap-4 p-4 rounded-xl bg-white/10 border border-gray-700">
+      <h2 className="text-xl font-semibold">Admin Vault Controls</h2>
 
-      <div className="text-sm mb-4">
-        <p>
-          <strong>SimpleUSDTVault:</strong>{' '}
-          <span className="text-green-400">
-            {simpleVaultBalance !== null ? `${simpleVaultBalance} USDT` : 'Loading...'}
-          </span>
-          <br />
-          <span className="text-xs text-gray-400">Address: {process.env.NEXT_PUBLIC_VAULT_ADDRESS!}</span>
-        </p>
-        <p className="mt-2">
-          <strong>MockStrategyVault:</strong>{' '}
-          <span className="text-yellow-400">
+      <div className="flex flex-col gap-8">
+        <div className='flex flex-col gap-2'>
+          <p className='space-x-2'>
+            <span className='text-lg font-semibold'>SimpleUSDTVault:</span>
+            <span className="text-[var(--greens)]">{simpleVaultBalance !== null ? `${simpleVaultBalance} USDT` : 'Loading...'}</span>
+          </p>
+          <p className="text-[var(--grey)] text-sm">Address: {process.env.NEXT_PUBLIC_VAULT_ADDRESS!}</p>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          <p className='space-x-2'>
+            <span className='text-lg font-semibold'>MockStrategyVault:</span>
+            <span className="text-[var(--solar)]">
             {strategyVaultBalance !== null ? `${strategyVaultBalance} USDT` : 'Loading...'}
           </span>
-          <br />
-          <span className="text-xs text-gray-400">Address: {process.env.NEXT_PUBLIC_STRATEGY_VAULT_ADDRESS}</span>
-        </p>
+          </p>
+          <p className="text-[var(--grey)] text-sm">Address: {process.env.NEXT_PUBLIC_STRATEGY_VAULT_ADDRESS}</p>
+        </div>
       </div>
 
-      <input
-        type="number"
-        placeholder="Amount to transfer"
-        value={amount}
-        onChange={(e) => setAmount(e.target.value)}
-        className="text-black px-4 py-2 mr-4 rounded border w-full mb-3"
-      />
-
-      <button
-        onClick={handleTransfer}
-        className="bg-purple-600 px-5 py-2 w-full rounded hover:bg-purple-700"
-      >
-        Transfer to Strategy Vault
-      </button>
-
-      {status && <p className="mt-4 text-sm">{status}</p>}
-    </div>
+         <div className='w-full flex flex-col gap-4 p-4 mt-12 border border-gray-700 rounded-xl bg-gray-200/10 md:text-sm text-xs'>
+               <input
+                type="number"
+                placeholder="Amount to transfer"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+                className="outline-none w-full border p-3 font-medium rounded-lg transition lg:text-sm text-xs text-[var(--grey)] placeholder-white/80 focus:text-white focus:border-indigo-700 bg-white/10 whitespace-nowrap border-gray-700"
+            />
+            <Button
+                  type="button"
+                  onClick={handleTransfer}
+                  className={`border-gray-700 rounded-xl bg-[var(--primary)]/80 hover:bg-[var(--primary)]/60`}
+              >
+               Transfer to Strategy Vault
+              </Button>
+              {status && <p className="text-sm">{status}</p>}
+            </div>
+    </section>
   );
 }

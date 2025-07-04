@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { ethers } from 'ethers';
 import VaultABI from '@/abi/SimpleUSDTVault.json';
 import { useMetaMask } from '@/hooks/useMetamask';
+import Button from '../Button';
 
 
 
@@ -40,40 +41,31 @@ export default function AdminUserDeposits() {
   };
 
   return (
-    <div className="p-6 bg-zinc-900 text-white rounded-lg shadow max-w-3xl mx-auto mt-8">
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-bold">User Deposit History</h2>
-        {!account && (
-          <button
-            onClick={connectWallet}
-            className="bg-green-600 px-3 py-2 rounded hover:bg-green-700"
-          >
-            Connect Wallet
-          </button>
-        )}
-      </div>
+      <section className="w-full flex flex-col lg:gap-6 md:gap-5 gap-4 p-4 rounded-xl bg-white/10 border border-gray-700">
+      <h2 className="text-xl font-semibold">User Deposit History</h2>
 
-      <div className="flex items-center mb-4">
-        <input
-          type="text"
-          value={userAddress}
-          onChange={(e) => setUserAddress(e.target.value)}
-          className="text-black px-4 py-2 rounded border w-full mr-4"
-          placeholder="Enter wallet address"
-        />
-        <button
-          onClick={loadDeposits}
-          className="bg-blue-600 px-4 py-2 rounded hover:bg-blue-700"
-        >
-          Load Deposits
-        </button>
-      </div>
-
-      {status && <p className="text-sm mb-4">{status}</p>}
+      <div className='w-full flex flex-col gap-4 p-4 mt-12 border border-gray-700 rounded-xl bg-gray-200/10 md:text-sm text-xs'>
+               <input
+                type="text"
+                value={userAddress}
+                onChange={(e) => setUserAddress(e.target.value)}
+                placeholder="Enter wallet address"
+                className="outline-none w-full border p-3 font-medium rounded-lg transition lg:text-sm text-xs text-[var(--grey)] placeholder-white/80 focus:text-white focus:border-indigo-700 bg-white/10 whitespace-nowrap border-gray-700"
+            />
+            <Button
+                  type="button"
+                    onClick={loadDeposits}
+                  className={`border-gray-700 rounded-xl bg-[var(--primary)]/80 hover:bg-[var(--primary)]/60`}
+              >
+                 Load Deposits
+              </Button>
+              {status && <p className="text-sm">{status}</p>}
+            </div>
 
       {deposits.length > 0 ? (
-        <table className="w-full border border-gray-700 text-sm">
-          <thead className="bg-gray-800">
+        <div className="overflow-hidden rounded-xl bg-white/10 border border-gray-700">
+                <table className="min-w-full divide-y divide-[var(--background)]">
+                    <thead className='bg-[var(--primary)]/30'>
             <tr>
               <th className="py-2 px-4 text-left">Amount</th>
               <th className="py-2 px-4 text-left">Timestamp</th>
@@ -82,7 +74,7 @@ export default function AdminUserDeposits() {
           </thead>
           <tbody>
             {deposits.map((d, i) => (
-              <tr key={i} className="border-t border-gray-700">
+              <tr key={i} className="border-t border-gray-700 text-sm">
                 <td className="py-2 px-4">{ethers.formatUnits(d.amount, 6)} USDT</td>
                 <td className="py-2 px-4">
                   {new Date(Number(d.timestamp) * 1000).toLocaleString()}
@@ -92,9 +84,10 @@ export default function AdminUserDeposits() {
             ))}
           </tbody>
         </table>
+        </div>
       ) : (
         status.includes('Loaded') && <p className="text-gray-400">No deposits found.</p>
       )}
-    </div>
+    </section>
   );
 }

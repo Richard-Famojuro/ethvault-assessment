@@ -37,7 +37,7 @@ const Waitlist: React.FC = () => {
 
       {success ? (
         <p className="text-[var(--greens)] md:text-base text-sm">
-          Thanks! You’ve been added to the waitlist.
+          Thanks! You’ve been added to the waitlist. We’ve also sent over an email with more details about Defilords.
         </p>
       ) : (
         <form

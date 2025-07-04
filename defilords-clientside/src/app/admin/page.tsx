@@ -6,7 +6,7 @@ import AdminUserDeposits from '@/components/admin/AdminUserDeposits';
 
 export default function AdminPage() {
   return (
-    <div className="space-y-8 p-4">
+    <div className="flex gap-6 items-stretch">
       <AdminVaultActions />
       <AdminUserDeposits />
     </div>

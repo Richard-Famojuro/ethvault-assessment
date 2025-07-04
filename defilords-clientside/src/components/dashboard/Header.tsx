@@ -22,7 +22,6 @@ const Header = () => {
   const { openMenu, toggleMenu, closeMenu } = useMenuStore();
 const { account, balance, connectWallet, disconnectWallet } = useMetaMask();
 
-
  
 
   // Disable scroll when menu opens

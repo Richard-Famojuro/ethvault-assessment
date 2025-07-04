@@ -1,6 +1,6 @@
 'use client';
 
-import { useRouter, useParams } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { lendData } from '@/data/dashboard/lend';
 import { BiArrowBack } from 'react-icons/bi';
@@ -11,16 +11,7 @@ import VaultABI from '@/abi/SimpleUSDTVault.json';
 import MockUSDTABI from '@/abi/MockUSDT.json';
 import { useMetaMask } from '@/hooks/useMetamask';
 
-
-
-interface LendClientProps {
-  token: string;
-}
-
-
-
-const LendClient = ({ token }: LendClientProps) => {
-
+const LendClient = ({ token }: { token: string }) => {
   const router = useRouter();
 
   const tokenData = lendData.find(
@@ -31,7 +22,17 @@ const LendClient = ({ token }: LendClientProps) => {
   const [amount, setAmount] = useState<string>('');
   const [status, setStatus] = useState<string>('');
   const [usdtBalance, setUsdtBalance] = useState<string>('0');
+  const [userDeposit, setUserDeposit] = useState<string>('');
 
+  // Load deposit from localStorage on mount
+  useEffect(() => {
+    const savedDeposit = localStorage.getItem('userDeposit');
+    if (savedDeposit) {
+      setUserDeposit(savedDeposit);
+    }
+  }, []);
+
+  // Fetch USDT balance
   useEffect(() => {
     const fetchBalance = async () => {
       if (provider && account) {
@@ -81,6 +82,10 @@ const LendClient = ({ token }: LendClientProps) => {
       await depositTx.wait();
 
       setStatus('✅ Deposit successful!');
+      const formattedDeposit = ethers.formatUnits(parsedAmount, 6);
+      setUserDeposit(formattedDeposit);
+      localStorage.setItem('userDeposit', formattedDeposit);
+
       setAmount('');
       const newBalance = await usdt.balanceOf(account);
       setUsdtBalance(ethers.formatUnits(newBalance, 6));
@@ -89,6 +94,8 @@ const LendClient = ({ token }: LendClientProps) => {
       setStatus('❌ Deposit failed.');
     }
   };
+
+
 
   return (
     <div className="w-full flex flex-col lg:gap-6 gap-4">
@@ -190,7 +197,7 @@ const LendClient = ({ token }: LendClientProps) => {
               </p>
               <p className='flex items-center justify-between text-[var(--grey)]'>
                 <span>Deposit Value</span>
-                <span className='text-white'>-</span>
+                <span className='text-white'>{userDeposit ? userDeposit : '-'}</span>
               </p>
               <Button
                   type="button"
@@ -214,3 +221,12 @@ const LendClient = ({ token }: LendClientProps) => {
 }; 
 
 export default LendClient;        
+
+
+
+
+
+
+
+
+
