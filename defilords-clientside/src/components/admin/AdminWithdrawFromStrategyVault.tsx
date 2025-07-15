@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { ethers } from 'ethers';
 import StrategyABI from '@/abi/MockStrategyVault.json';
-import { useMetaMask } from '@/hooks/useMetaMask';
+import { useMetaMask } from '@/hooks/useMetamask';
 
 const STRATEGY_VAULT_ADDRESS = '0x27fe20D0C51d69F801f44247aE9d2d981323aDf3';
 
