@@ -1,6 +1,6 @@
 import { legalLinks, socialLinks } from "@/data/dashboard/footer";
-
-
+import Image from "next/image";
+import ethereum from  '@/assets/dashboard/lend/defilord.png'
 
 const Footer: React.FC = () => {
   return (
@@ -22,8 +22,19 @@ const Footer: React.FC = () => {
           ))}
         </div>
 
+        <div className="flex items-center gap-3">
+            <p className="text-[var(--grey)] transition-colors md:text-sm text-xs">Built on Ethereum:</p>
+            <Image
+              src={ethereum}
+              alt="Ethereum"
+              width={16}
+              height={16}
+              className="object-contain shrink-0 lg:w-6 w-6 aspect-square cursor-pointer"
+            />
+        </div>
+
         {/* Legal Links */}
-        <div className="flex flex-wrap justify-center gap-6 md:text-sm text-xs text-gray-600 dark:text-gray-400">
+        <div className="flex flex-wrap justify-center gap-6 md:text-sm text-xs">
           {legalLinks.map(({ label, href }) => (
             <a
               key={label}

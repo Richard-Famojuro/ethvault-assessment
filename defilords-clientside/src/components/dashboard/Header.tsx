@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect} from "react";
 import Logo from "../Logo";
 import Button from "../Button";
 import Image from "next/image";
-import ethereum from "@/assets/header/eth.png";
+import ethereum from "@/assets/dashboard/header/eth.png";
 import { useMenuStore } from "@/store/menuStore";
 import { navItems } from "@/data/dashboard/sidebar";
 import { NavItem } from "@/types/dashboard/sidebar";
@@ -13,14 +13,16 @@ import { usePathname } from "next/navigation";
 import { MdOutlineClose } from "react-icons/md";
 import { HiMenu } from "react-icons/hi";
 import { useMetaMask } from "@/hooks/useMetamask";
+import { useLendStore } from "@/store/LendStore";
 
 
 
 
 const Header = () => {
-  const pathname = usePathname();
+ const pathname = usePathname();
   const { openMenu, toggleMenu, closeMenu } = useMenuStore();
-const { account, balance, connectWallet, disconnectWallet } = useMetaMask();
+  const { setModalOpen} = useLendStore();
+  const { account, balance, connectWallet, disconnectWallet } = useMetaMask();
 
  
 
@@ -96,11 +98,10 @@ const { account, balance, connectWallet, disconnectWallet } = useMetaMask();
           </div>
 
           <div className="lg:w-auto w-full flex items-center lg:gap-4 gap-3 lg:mt-0 mt-16">
-            {/* Ethereum label */}
-            <Button
+             <Button
               type="button"
-              className="lg:basis-auto basis-1/2 flex items-center gap-2 bg-white/10 whitespace-nowrap hover:bg-gray-900 border-gray-700"
-              onClick={() => {}}
+              className={`${pathname !== "/lend" && "hidden"} "bg-[var(--primary)]/30 hover:bg-[var(--primary)]/20" : "text-[var(--grey)] hover:text-white/70 hover:bg-[var(--primary)]/10"} lg:basis-auto basis-1/2 flex items-center gap-2 bg-white/10 whitespace-nowrap hover:bg-gray-900 border-gray-700`}
+               onClick={() => setModalOpen(true)}
             >
               <Image
                 src={ethereum}
@@ -109,15 +110,14 @@ const { account, balance, connectWallet, disconnectWallet } = useMetaMask();
                 height={16}
                 className="object-contain shrink-0 self-start lg:w-5 w-4 aspect-square"
               />
-              <span className="text-center">Ethereum</span>
+              <span className="text-center">Simulate Earning</span>
             </Button>
 
-            {/* Wallet Button with hover "Disconnect" */}
-             <div className="relative group">
+             <div className="relative group lg:basis-auto w-full basis-1/2">
                 <Button
                     type="button"
                     onClick={account ? disconnectWallet : connectWallet}
-                    className={`border-gray-700 ${
+                    className={`border-gray-700 lg:w-auto w-full ${
                     account
                         ? 'bg-white/10 hover:bg-gray-900'
                         : 'bg-[var(--primary)]/80 hover:bg-[var(--primary)]/70'

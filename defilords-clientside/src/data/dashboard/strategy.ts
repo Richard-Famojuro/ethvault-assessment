@@ -1,13 +1,13 @@
 import { StrategyTypes } from '@/types/dashboard/strategy'
-import usdt from '@/assets/lend/usdt.png'
-import btc from '@/assets/lend/btcc.png'
-import eth from '@/assets/lend/eth.png'
-import sol from '@/assets/lend/sol.png'
-import fdusd from '@/assets/lend/fdusd.png'
-import eurc from '@/assets/lend/eurc.png'
-import dai from '@/assets/lend/dai.png'
-import deth from '@/assets/lend/eths.png'
-
+import usdt from '@/assets/dashboard/lend/usdt.png'
+import btc from '@/assets/dashboard/lend/btcc.png'
+import eth from '@/assets/dashboard/lend/eth.png'
+import sol from '@/assets/dashboard/lend/sol.png'
+import fdusd from '@/assets/dashboard/lend/fdusd.png'
+import eurc from '@/assets/dashboard/lend/eurc.png'
+import dai from '@/assets/dashboard/lend/dai.png'
+import deth from '@/assets/dashboard/lend/eths.png'
+import defilord from '@/assets/dashboard/lend/defilord.png'
 
 
 export const strategyData: StrategyTypes[] = [

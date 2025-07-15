@@ -11,7 +11,7 @@ const Security = () => {
     {
       icon: "shield-check",
       title: "Smart Contract Audits",
-      desc: "Comprehensive audits by Consensys Diligence, Trail of Bits, and other leading security firms.",
+      desc: "Comprehensive audits by leading security firms in progress.",
     },
     {
       icon: "lock-closed",

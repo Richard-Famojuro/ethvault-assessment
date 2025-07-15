@@ -5,12 +5,14 @@ import Lend from "@/components/dashboard/lending/Lend";
 import { useMenuStore } from "@/store/menuStore";
 import StatCard from "@/components/dashboard/StatCard";
 import { statCards } from "@/data/dashboard/statCard";
+import EarningsSimulator from "@/components/dashboard/lending/EarningSimulator";
 
 const page = () => {
   const { collapsed, toggleCollapse } = useMenuStore();
   
   return (
       <>
+       <EarningsSimulator />
         <div className="w-full grid lg:grid-cols-4 grid-cols-2 gap-4">
           {statCards.map((card) => (
             <StatCard

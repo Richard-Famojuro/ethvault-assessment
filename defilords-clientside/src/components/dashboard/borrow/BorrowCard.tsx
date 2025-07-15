@@ -4,7 +4,7 @@ import { MdBolt } from 'react-icons/md';
 import Image from 'next/image';
 import Button from '@/components/Button';
 import { formatDateWithCountdown } from '@/utils/formatDate';
-import eth from '@/assets/lend/eth2.png'
+import eth from '@/assets/dashboard/lend/eth2.png'
 import { useDashboardStore } from '@/store/dashboardStore';
 import { BorrowTypes } from '@/types/dashboard/borrow';
 import { FaInfoCircle } from 'react-icons/fa';

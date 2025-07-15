@@ -4,7 +4,7 @@ import { MdBolt } from 'react-icons/md';
 import Image from 'next/image';
 import Button from '@/components/Button';
 import { formatDateWithCountdown } from '@/utils/formatDate';
-import eth from '@/assets/lend/eth2.png'
+import eth from '@/assets/dashboard/lend/eth2.png'
 import { useDashboardStore } from '@/store/dashboardStore';
 import { LendTypes } from '@/types/dashboard/lend';
 import { FaInfoCircle } from 'react-icons/fa';
@@ -116,13 +116,13 @@ const handleCardClick = (token: string) => {
                 {/* Metrics */}
                 <div className="grid grid-cols-2 gap-4 text-sm text-white">
                   <div>
-                    <p className="text-xs text-[var(--grey)] uppercase tracking-wide">Total Supply</p>
+                    <p className="text-xs text-[var(--grey)] uppercase tracking-wide" title='All tokens that currently exist, including locked ones.'>Total Supply</p>
                     <p className="font-semibold lg:text-lg text-base">
                       ${Number(item.totalSupply.amount).toLocaleString()}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-[var(--grey)] uppercase tracking-wide">Supply APY</p>
+                    <p className="text-xs text-[var(--grey)] uppercase tracking-wide" title='Live market rate borrowers pay'>Supply APY</p>
                     <p className="font-semibold text-base flex items-center gap-2">
                       <span>{item.supplyApy.base}%</span>
                       <MdBolt
@@ -133,11 +133,11 @@ const handleCardClick = (token: string) => {
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-[var(--grey)] uppercase tracking-wide">Fixed APY</p>
+                    <p className="text-xs text-[var(--grey)] uppercase tracking-wide" title='What you earn'>Fixed APY</p>
                     <p className="font-semibold text-base">{item.fixedApy}%</p>
                   </div>
                   <div>
-                    <p className="text-xs text-[var(--grey)] uppercase tracking-wide">LTV</p>
+                    <p className="text-xs text-[var(--grey)] uppercase tracking-wide" title='Collateral used vs loan taken'>LTV</p>
                     <p className="text-base font-semibold">{item.liquidationLTV}%</p>
                   </div>
                 </div>

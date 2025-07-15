@@ -1,9 +1,9 @@
 import { NavItem } from "@/types/dashboard/sidebar";
-import lend from '@/assets/sidebar/lend.png'
-import borrow from '@/assets/sidebar/borrow.png'
-import edu from '@/assets/sidebar/edu.png'
-import chess from '@/assets/sidebar/chess.png'
-import portfolio from '@/assets/sidebar/portfolio.png'
+import lend from '@/assets/dashboard/sidebar/lend.png'
+import borrow from '@/assets/dashboard/sidebar/borrow.png'
+import edu from '@/assets/dashboard/sidebar/edu.png'
+import chess from '@/assets/dashboard/sidebar/chess.png'
+import portfolio from '@/assets/dashboard/sidebar/portfolio.png'
 
 
 export const navItems: NavItem[] = [

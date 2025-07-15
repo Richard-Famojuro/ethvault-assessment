@@ -9,7 +9,7 @@ import { LegalLinks, SocialLink } from '@/types/dashboard/footer';
 
 
 export const socialLinks: SocialLink[] = [
-  { href: 'https://x.com/defilords_?s=21', icon: FaXTwitter, label: 'X / Twitter' },
+  { href: 'https://x.com/defilordsss?s=21', icon: FaXTwitter, label: 'X / Twitter' },
   { href: 'https://t.me', icon: FaTelegramPlane, label: 'Telegram' },
   { href: 'https://discord.gg/Du78egbHbY', icon: FaDiscord, label: 'Discord' },
   { href: 'https://www.instagram.com/defilords?igsh=cmgxNHcxOWprcXMz&utm_source=qr', icon: FaGithub, label: 'GitHub' },

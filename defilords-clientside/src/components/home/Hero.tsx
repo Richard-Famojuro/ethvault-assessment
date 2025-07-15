@@ -43,7 +43,7 @@ export const Hero = () => {
           </span>
         </h1>
         <p className="text-[var(--grey)] lg:text-xl md:text-lg text-base mx-auto lg:w-2/3 md:w-4/5 w-full mb-12">
-          Defilords empowers you with crypto borrowing, high-yield investments, and automated blockchain education, because the future belongs to those who rise to the top 1%.
+          Defilords empower you with lending, borrowing without collateral, high yield investent and automated blockchain onboading, because we should all grow like the Top 1%.
         </p>
         <div className="flex items-center justify-center gap-6 md:flex-row flex-col max-sm:gap-4">
           <Link

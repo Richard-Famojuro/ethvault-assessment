@@ -101,7 +101,7 @@ const LendClient = ({ token }: { token: string }) => {
     <div className="w-full flex flex-col lg:gap-6 gap-4">
       <div className="w-full flex items-center lg:gap-10 md-gap-8 gap-5">
         <BiArrowBack
-          onClick={() => router.push(`/lend`)}
+          onClick={() => router.back()}
           className="size-5 text-sm hover:text-[var(--primary)] cursor-pointer"
         />
         <div className="flex items-center lg:gap-3 gap-2">

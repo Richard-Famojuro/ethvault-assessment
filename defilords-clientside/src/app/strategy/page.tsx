@@ -1,6 +1,6 @@
 'use client';
 
-import HowItWorks from "@/components/dashboard/strategy/HowItWorking";
+import VaultHighlights from "@/components/dashboard/strategy/VaultHighlights";
 import Strategy from "@/components/dashboard/strategy/Strategy";
 import { useMenuStore } from "@/store/menuStore";
 
@@ -9,7 +9,7 @@ const page = () => {
   
   return (
       <>
-         <HowItWorks collapsed={collapsed} toggleCollapse={toggleCollapse}/>
+         <VaultHighlights collapsed={collapsed} toggleCollapse={toggleCollapse}/>
          <Strategy collapsed={collapsed}/>
       </>
   );

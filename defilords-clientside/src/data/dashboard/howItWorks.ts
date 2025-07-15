@@ -1,9 +1,9 @@
-import vault from '../../assets/howITWorks/vault.png'
-import balance from '../../assets/howITWorks/balance.png'
-import piggy from '../../assets/howITWorks/piggy.png'
-import borrow from '../../assets/howITWorks/borrow.png'
-import withdraw from '@/assets/howITWorks/withdrawal.png';
-import shield from '@/assets/howITWorks/shield.png';
+import vault from '../../assets/dashboard/howITWorks/vault.png'
+import balance from '../../assets/dashboard/howITWorks/balance.png'
+import piggy from '../../assets/dashboard/howITWorks/piggy.png'
+import borrow from '../../assets/dashboard/howITWorks/borrow.png'
+import withdraw from '@/assets/dashboard/howITWorks/withdrawal.png';
+import shield from '@/assets/dashboard/howITWorks/shield.png';
 import { HowItWorksStep } from '@/types/dashboard/howItWorks';
 
 
